@@ -1,0 +1,72 @@
+<div>
+    <h1>hackymytree</h1>
+    <p>decomytree is ai slop<sup><a href="#fn1" class="fn-link" aria-controls="footnote-popup" aria-expanded="false">*</a></sup> now (eew!)</p>
+    <span id="fn1" hidden>AI slop is an internet slang term referring to digital content made with generative artificial intelligence that is perceived as lacking in effort, quality or meaning, and usually produced in high volume to gain advantage, to earn money, or to deceive people. <a href="https://en.wikipedia.org/wiki/AI_slop">Wikipedia</a></span>
+
+    <div id="footnote-popup" role="region">
+        <span id="popup-content"></span>
+        <button id="close-popup">✕</button>
+    </div>
+</div>
+
+<script>
+    const popup = document.getElementById('footnote-popup');
+    const popupContent = document.getElementById('popup-content');
+    const closeBtn = document.getElementById('close-popup');
+
+    document.querySelectorAll('.fn-link').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const href = link.getAttribute('href');
+            const targetId = href?.startsWith('#') ? href.slice(1) : null;
+            if (!targetId) return;
+
+            const target = document.getElementById(targetId);
+            if (popupContent && target) {
+                popupContent.innerHTML = target.innerHTML;
+                popup?.classList.add('show');
+                link.setAttribute('aria-expanded', 'true');
+            }
+        });
+    });
+
+    closeBtn?.addEventListener('click', () => {
+        popup?.classList.remove('show');
+        document.querySelectorAll('.fn-link').forEach(link => {
+            link.setAttribute('aria-expanded', 'false');
+        });
+    });
+</script>
+
+<style>
+    #footnote-popup {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background-color: #BC4749;
+        color: aliceblue;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        box-shadow: 0 -4px 12px rgba(0,0,0,0.2);
+        transform: translateY(100%);
+        transition: transform 0.25s ease;
+        z-index: 1000000000000000000000000000000000000000000000000000000000000000000;
+    }
+
+    #footnote-popup.show {
+        transform: translateY(0);
+    }
+
+    #close-popup {
+        background-color: transparent;
+        border: 1px solid #F2E8CF;
+        color: #F2E8CF;
+        padding: 4px 10px;
+        cursor: pointer;
+        border-radius: 4px;
+    }
+</style>
